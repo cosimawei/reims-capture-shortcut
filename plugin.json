@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "local.capture-shortcut",
+  "version": "0.2.1",
+  "name": {
+    "zh-CN": "释放虚拟机输入快捷键",
+    "en-US": "Release VM input shortcut"
+  },
+  "description": {
+    "zh-CN": "使用支持自定义快捷键的 Reims vGPU 运行时释放键盘和鼠标。",
+    "en-US": "Release the keyboard and mouse with a shortcut supported by the Reims vGPU runtime."
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "reims-go": ">=0.2.11",
+    "pluginApi": ">=1.2.0 <2.0.0"
+  },
+  "platforms": ["windows-x64"],
+  "permissions": ["vm:intent"],
+  "settings": {
+    "title": {"zh-CN": "虚拟机输入切换", "en-US": "VM input switching"},
+    "x-scope": "app",
+    "x-order": ["releaseKeys", "releaseOnLeave"],
+    "properties": {
+      "releaseKeys": {
+        "type": "string",
+        "title": {"zh-CN": "释放快捷键", "en-US": "Release shortcut"},
+        "description": {"zh-CN": "例如 Ctrl+Shift+F12。留空时只用原快捷键。", "en-US": "For example Ctrl+Shift+F12. Leave blank to use the original shortcut."},
+        "default": "Ctrl+Shift+F12",
+        "x-effect": "next_start"
+      },
+      "releaseOnLeave": {
+        "type": "boolean",
+        "title": {"zh-CN": "鼠标移出时释放", "en-US": "Release when mouse leaves"},
+        "description": {"zh-CN": "指针离开虚拟机窗口时释放键盘和鼠标。", "en-US": "Release the keyboard and mouse when the pointer leaves the VM window."},
+        "default": false,
+        "x-effect": "next_start"
+      }
+    }
+  },
+  "contributes": {
+    "ruleHooks": [
+      {
+        "id": "capture-shortcut",
+        "event": "vm.beforeStart",
+        "conditions": [
+          {
+            "fact": "runtime.capabilities",
+            "operator": "contains",
+            "value": "window-release-shortcut"
+          }
+        ],
+        "actions": [
+          {
+            "kind": "set_env",
+            "envFromSettings": {
+              "REIMS_PLUGIN_LOCAL_CAPTURE_SHORTCUT_KEYS": "releaseKeys",
+              "REIMS_PLUGIN_LOCAL_CAPTURE_SHORTCUT_RELEASE_ON_LEAVE": "releaseOnLeave"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
