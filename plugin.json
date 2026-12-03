@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "local.capture-shortcut",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "name": {
     "zh-CN": "释放虚拟机输入快捷键",
     "en-US": "Release VM input shortcut"
@@ -12,7 +12,7 @@
   },
   "license": "Apache-2.0",
   "engines": {
-    "reims-go": ">=0.2.11",
+    "reims-go": ">=0.2.12",
     "pluginApi": ">=1.2.0 <2.0.0"
   },
   "platforms": ["windows-x64"],
